@@ -6,7 +6,7 @@ The following roles are defined per project unless otherwise stated.
 
 Can access all project configuration, sharing, and data collection features for a specific project.
 
-### Owner
+## Owner
 
 The original creator of a project. Project owners are also automatically assigned the Manager role.
 
@@ -22,7 +22,7 @@ Managers may also act as contributors.
 
 Read-only access to entire project. The manager can also set projects as public, making anyone (including anonymous users) and owner.
 
-# Core concepts
+# Key entities
 
 The following concepts are presented to the user. Internal (implementation) concepts are excluded for brevity.
 
