@@ -24,13 +24,13 @@ A completed form, filled in with data provided by contributors.
 
 The following roles are defined per project unless otherwise stated.
 
-### Manager
-
-Can access all project configuration, sharing, and data collection features for a specific project.
-
 ### Owner
 
 The original creator of a project. Project owners are also automatically assigned the Manager role.
+
+### Manager
+
+Can access all project configuration, sharing, and data collection features for a specific project.
 
 **Note:** Features and records are also assigned an owner upon creation.
 
