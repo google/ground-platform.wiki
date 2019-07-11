@@ -44,12 +44,12 @@ Can access all project configuration and sharing options for a specific project.
 
 ## Contributors
 
-Depending on project sharing and layer options specified by managers, contributors can add features and/or observations to existing map layers.
+Depending on project sharing and layer options specified by managers, contributors can add features to existing map layers and/or observations to existing features.
 
-Contributor can not change project configuration (layers, forms, sharing, etc.). Only managers can determine whether contributors may add new features and/or add observations for existing features.
+Contributors are not allowed to see or edit the project configuration (layers, forms, sharing, etc.). Only managers can determine whether contributors may add new features and/or observations.
 
-Contributors can modify features and observations they own (i.e., ones they themselves added), but not those of others.
+Contributors may modify features and observations they own (i.e., ones they themselves added), but not those of others.
 
 ## Viewers
 
-Read-only access to entire project. The manager can also set projects as public, making anyone (including anonymous users) and owner.
+Users with read-only access to the entire project. If the manager sets the project as public, anyone (including anonymous users) may be viewers.
