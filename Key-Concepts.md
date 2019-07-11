@@ -6,13 +6,13 @@ A data collection project, consisting of a map with a title, description, sharin
 
 ## Layers
 
-Layers are collections of vector map features (points, lines, and polygons) show on the map. They are defined and controlled by managers, who can do any or all of the following:
+Layers are collections of vector map features (points, lines, and polygons) show on the map. They are defined by and controlled by managers, who can do any or all of the following:
 
 * Import a set of "predefined" [features](#features) into a layer in bulk when setting up the project.
 * Configure each layer to allow [contributors](#contributors) to add their own points, lines, and/or polygons to the layer.
 * Define a default style (marker and color) to be used when new features are added by contributors or in bulk by managers (e.g., imported from CSV).
 
-> _Layer_ was previously referred to as _Feature type_. The two are still roughly synonymous, but their usage may diverge over time given they have slightly different scopes.
+> _Layers_ were previously referred to as _Feature types_. The two are still roughly synonymous, but their usage may diverge over time given they have slightly different scopes.
 
 ### Form layout
 
@@ -20,7 +20,7 @@ For each layer, managers may optionally design a form to be used by contributors
 
 ### Features
 
-Point, lines, or polygons in layer, e.g. “Household @ location X,Y”, “Forest plot 145-876”. Includes geometry (location, shape), and zero or more [observations](#observations). Feature may be added to a layer by contributors and/or loaded in bulk by project managers.
+Point, lines, or polygons in layer, e.g. “Household @ location X,Y”, “Forest plot 145-876”. Each includes a geometry (location, shape) and zero or more [observations](#observations). Feature may be added to a layer by contributors and/or loaded in bulk by project managers.
 
 #### Observations
 
