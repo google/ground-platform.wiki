@@ -38,17 +38,19 @@ The following roles are defined per project unless otherwise stated.
 
 The original creator of a project. Project owners are also automatically assigned the Manager role.
 
+**Note:** Features and observations are also assigned an owner upon creation.
+
 ## Managers
 
-Can access all project configuration, sharing, and data collection features for a specific project.
-
-**Note:** Features and observations are also assigned an owner upon creation.
+Can access all project configuration and sharing options for a specific project. In addition, they can do anything contributors can do, therefore all mentions of actions done by contributors also implicitly includes managers.
 
 ## Contributors
 
-Depending on project sharing settings set by manager, contributors can add features and observations, but can’t change project configuration (feature types, forms, sharing, etc.). The project config determines whether contributors can add new features, or only add observations for existing features. Contributors can modify features and observations they own (i.e., ones they themselves added), but not those of others.
+Depending on project sharing and layer options specified by managers, contributors can add features and/or observations to existing map layers.
 
-Managers may also act as contributors.
+Contributor can not change project configuration (layers, forms, sharing, etc.). Only managers can determine whether contributors may add new features and/or add observations for existing features.
+
+Contributors can modify features and observations they own (i.e., ones they themselves added), but not those of others.
 
 ## Viewers
 
