@@ -2,7 +2,7 @@ The following key concepts are visible to the user. Implementation details are e
 
 # Overview
 
-In Ground, all data and configuration is associated with a [project](#project). Each project contains one or more [layers](#layers), which in turn may contain many [map features](#features). Depending on each layer's configuration, [contributors](#contributors) may provide [observations](#observations) about each feature using a custom [form layout](#form-layout) defined by the project [manager](#manager).
+In Ground, all data and configuration is associated with a [project](#project). Each project contains one or more [layers](#layers), which in turn may contain many [features](#features). Depending on each layer's configuration, [contributors](#contributors) may provide [observations](#observations) about each feature using a custom [form layout](#form-layout) defined by the project [manager](#manager).
 
 So in a nutshell, the main hierarchy of entities or "things" is:
 
