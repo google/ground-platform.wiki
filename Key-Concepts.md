@@ -11,7 +11,8 @@ So in a nutshell, the main hierarchy of entities or "things" is:
     * [Features](#features) 
       * [Observations](#observations)
 
-A ludicrously oversimplified example:
+<details>
+<summary>A ludicrously oversimplified example</summary>
 
 ```
 Project: "Local area survey"
@@ -30,6 +31,8 @@ Project: "Local area survey"
       Observation 1: [Year: 2012, Revenue: 82820000, Corp: "S"]
       Observation 2: [Year: 2013, Revenue: 85910000, Corp: "S"]
 ```
+</details>
+
 # Project
 
 A data collection project, consisting of a map with a title, description, sharing options, configuration, and the data described below.
