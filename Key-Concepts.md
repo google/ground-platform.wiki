@@ -1,5 +1,16 @@
 The following key concepts are visible to the user. Implementation details are excluded from this page for brevity.
 
+# Overview
+
+In Ground, all data and configuration is associated with a [project](#project). Each project contains one or more [layers](#layers), which in turn may contain many [map features](#features). Depending on each layer's configuration, [contributors](#contributors) may provide [observations](#observations) about each feature using a form defined by the project [manager](#manager).
+
+Summarizing, the main hierarchy of entities or "things" in Ground is:
+
+* [Project](#project)
+  * [Layers](#layers)
+    * [Features](#features) 
+      * [Observations](#observations)
+
 # Project
 
 A data collection project, consisting of a map with a title, description, sharing options, configuration, and the data described below.
