@@ -2,7 +2,7 @@ The following key concepts are visible to the user. Implementation details are e
 
 # Project
 
-A data collection project, consisting of a map with a title, description, sharing permissions, and the configuration and project data described below.
+A data collection project, consisting of a map with a title, description, sharing options, configuration, and the data described below.
 
 ## Layers
 
