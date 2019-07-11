@@ -23,11 +23,12 @@ Project: "Local area survey"
     Feature 2: "Bill Smith's house"
       Observation 1: [Year: 2011, Income: 223311]
   Layer 2: "Local businesses"
-    Form Layout: [Year: Number, Earnings: Number, Corp: C|S]
+    Form Layout: [Year: Number, Revenue: Number, Corp: C|S]
     Feature 1: "Acme Hardware Store"
-      Observation 1: [Year: 2011, Earnings: 9223119, Corp: "C"]
+      Observation 1: [Year: 2011, Revenue: 9223119, Corp: "C"]
     Feature 2: "Foobar Widgets, Inc."
-      Observation 1: [Year: 2012, Earnings: 82828888, Corp: "S"]
+      Observation 1: [Year: 2012, Revenue: 82820000, Corp: "S"]
+      Observation 2: [Year: 2013, Revenue: 85910000, Corp: "S"]
 ```
 # Project
 
