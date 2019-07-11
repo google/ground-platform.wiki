@@ -14,7 +14,7 @@ They can also optionally configure each layer to allow [contributors](#contribut
 
 A default style (marker and color) can be set for each layer, to be used when new features are added by contributors or in bulk by managers (e.g., imported from CSV).
 
-> _Layer_ was previously referred to as _Feature type_. The two are still roughly synonymous, but their usage may diverge over time given the slightly different scopes.
+> _Layer_ was previously referred to as _Feature type_. The two are still roughly synonymous, but their usage may diverge over time given they have slightly different scopes.
 
 ### Form layout
 
