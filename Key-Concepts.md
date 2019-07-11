@@ -2,15 +2,33 @@ The following key concepts are visible to the user. Implementation details are e
 
 # Overview
 
-In Ground, all data and configuration is associated with a [project](#project). Each project contains one or more [layers](#layers), which in turn may contain many [map features](#features). Depending on each layer's configuration, [contributors](#contributors) may provide [observations](#observations) about each feature using a form defined by the project [manager](#manager).
+In Ground, all data and configuration is associated with a [project](#project). Each project contains one or more [layers](#layers), which in turn may contain many [map features](#features). Depending on each layer's configuration, [contributors](#contributors) may provide [observations](#observations) about each feature using a custom [form layout](#form-layout) defined by the project [manager](#manager).
 
-Summarizing, the main hierarchy of entities or "things" in Ground is:
+So in a nutshell, the main hierarchy of entities or "things" is:
 
 * [Project](#project)
   * [Layers](#layers)
     * [Features](#features) 
       * [Observations](#observations)
 
+A ludicrously oversimplified example:
+
+```
+Project: "Local area survey"
+  Layer 1: "Households"
+    Form Layout: [Year: Number, Income: Number]
+    Feature 1: "Jane Doe's house"
+      Observation 1: [Year: 2010, Income: 123456]
+      Observation 2: [Year: 2016, Income: 234567]
+    Feature 2: "Bill Smith's house"
+      Observation 1: [Year: 2011, Income: 223311]
+  Layer 2: "Local businesses"
+    Form Layout: [Year: Number, Earnings: Number, Corp: C|S]
+    Feature 1: "Acme Hardware Store"
+      Observation 1: [Year: 2011, Earnings: 9223119, Corp: "C"]
+    Feature 2: "Foobar Widgets, Inc."
+      Observation 1: [Year: 2012, Earnings: 82828888, Corp: "S"]
+```
 # Project
 
 A data collection project, consisting of a map with a title, description, sharing options, configuration, and the data described below.
