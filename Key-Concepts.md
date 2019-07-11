@@ -12,7 +12,7 @@ They can import features into a layer in bulk when setting up the project ("pred
 
 They can also optionally configure each layer to allow [contributors](#contributors) to add their own points, lines, and/or polygons to the layer.
 
-A default style (marker and color) can be set for each layer, to be used when new features are added by contributors or in bulk by managers (e.g., from CSV).
+A default style (marker and color) can be set for each layer, to be used when new features are added by contributors or in bulk by managers (e.g., imported from CSV).
 
 > _Layer_ was previously referred to as _Feature type_. The two are still roughly synonymous, but their usage may diverge over time given the slightly different scopes.
 
