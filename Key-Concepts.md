@@ -17,16 +17,16 @@ A ludicrously oversimplified example:
 Project: "Local area survey"
   Layer 1: "Households"
     Form Layout: [Year: Number, Income: Number]
-    Feature 1: "Jane Doe's house"
+    Feature 1: "Jane Doe's house", 39.585,-70.155
       Observation 1: [Year: 2010, Income: 123456]
       Observation 2: [Year: 2016, Income: 234567]
-    Feature 2: "Bill Smith's house"
+    Feature 2: "Bill Smith's house", 39.584,-70.156
       Observation 1: [Year: 2011, Income: 223311]
   Layer 2: "Local businesses"
     Form Layout: [Year: Number, Revenue: Number, Corp: C|S]
-    Feature 1: "Acme Hardware Store"
+    Feature 1: "Acme Hardware Store", 39.562,-70.156
       Observation 1: [Year: 2011, Revenue: 9223119, Corp: "C"]
-    Feature 2: "Foobar Widgets, Inc."
+    Feature 2: "Foobar Widgets, Inc.", 39.581,-70.216
       Observation 1: [Year: 2012, Revenue: 82820000, Corp: "S"]
       Observation 2: [Year: 2013, Revenue: 85910000, Corp: "S"]
 ```
