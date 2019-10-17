@@ -95,7 +95,7 @@ Users with read-only access to the entire project. If the manager sets the proje
 
 Putting it all together, we end up with the following (simplified) hierarchy:
 
-<p align="left">
+<p align="center">
   <img src="https://raw.githubusercontent.com/wiki/google/ground-platform/Key-Concepts.png" alt="Ground Key Concepts" width="75%">
 </p>
 
