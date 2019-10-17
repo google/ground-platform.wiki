@@ -2,7 +2,7 @@ This page describes user-visible concepts presented throughout Ground. Implement
 
 # Overview
 
-In Ground, all data is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
+In Ground, all data is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's settings, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
 
 In a nutshell, the main hierarchy of entities or "things" is as follows:
 
@@ -39,7 +39,7 @@ Project: "Local area survey"
 
 ## Project
 
-A data collection project, consisting of a map with a title, description, sharing options, configuration, and the other entities described here.
+A data collection project, consisting of a map with a title, description, sharing options, and the other entities described here.
 
 ## Layers
 
@@ -77,13 +77,13 @@ The original creator of a project. Project owners are automatically also conside
 
 ## Project managers
 
-Managers can access all project configuration and sharing options for a specific project, as well contribute data to a project like [contributors](#contributors).
+Managers can access all project settings and sharing options for a specific project, as well contribute data to a project like [contributors](#contributors).
 
 ## Contributors
 
-Depending on the layer configuration specified by project managers, contributors may add features to existing map layers, and/or they may add observations to existing features.
+Depending on the layer settings specified by project managers, contributors may add features to existing map layers, and/or they may add observations to existing features.
 
-Contributors are not allowed to see or edit the project configuration (layers, forms, sharing, etc.). Only managers can determine whether contributors may add new features and/or observations.
+Contributors are not allowed to see or edit the project (its layers, forms, sharing, etc.). Only managers can determine whether contributors may add new features and/or observations.
 
 By default, contributors are the owners of the features and observations that they add to a layer. Contributors may modify features and observations they own (i.e. ones they added), but not those of others.
 
