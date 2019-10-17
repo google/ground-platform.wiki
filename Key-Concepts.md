@@ -1,15 +1,17 @@
-The following key concepts are visible to the user. Implementation details are excluded from this page for brevity.
+This page describes user-visible concepts presented throughout Ground. Implementation details are out of the scope of this page; diagrams and definitions are conceptual, and may exclude details present in actual designs and code.
 
 # Overview
 
-In Ground, all data and configuration is associated with a [project](#project). Each project contains one or more [layers](#layers), which in turn may contain many [features](#features). Depending on each layer's configuration, [contributors](#contributors) may provide [observations](#observations) about each feature using a custom [form layout](#form-layout) defined by the project [manager](#manager).
+In Ground, all data and configuration is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-manager).
 
-In a nutshell, the main hierarchy of entities or "things" is:
+In a nutshell, the main hierarchy of entities or "things" is as follows:
 
 * [Project](#project)
   * [Layers](#layers)
     * [Features](#features) 
       * [Observations](#observations)
+
+See [diagram](#diagram) below for a more detailed overview.
 
 <details>
 <summary>A ludicrously oversimplified example</summary>
@@ -35,25 +37,25 @@ Project: "Local area survey"
 
 # Project
 
-A data collection project, consisting of a map with a title, description, sharing options, configuration, and the data described below.
+A data collection project, consisting of a map with a title, description, sharing options, configuration, and the entities described here.
 
 ## Layers
 
-Layers are collections of vector map features (points, lines, and polygons) show on the map. They are defined by and controlled by managers, who can do any or all of the following:
+A layer is a collection of vector map features (points, lines, and polygons) shown on the map. They are created and managed by [managers](#project-managers) of the project. Managers may perform the following operations with a layer:
 
-* Import a set of "predefined" [features](#features) into a layer in bulk when setting up the project.
-* Configure each layer to allow [contributors](#contributors) to add their own points, lines, and/or polygons to the layer.
-* Define a default style (marker and color) to be used when new features are added by contributors or in bulk by managers (e.g., imported from CSV).
+* Import a set of "predefined" [features](#features) bulk when setting up the project.
+* Specify whether [contributors](#contributors) may also add points, lines, and/or polygons.
+* Define the default style (marker and color) to be used when new features are added by contributors or in bulk by managers.
 
-> _Layers_ were previously referred to as _Feature types_. The two are still roughly synonymous, but their usage may diverge over time given they have slightly different scopes.
+> _Layers_ were previously referred to as _Feature types_ and may still appear as such in code and older demo db instances. The two are still roughly synonymous, but their usage may diverge over time given they have slightly different scopes.
 
-### Form layout
+### Form
 
-For each layer, managers may optionally design a form to be used by contributors for providing [observations](#observations) about features in that layer.
+For each layer, managers may also design a form to be used by contributors for providing [observations](#observations) about features in the associated layer. For example, if managers define a form for a "Trees" layer, each point feature in the layer would represent a tree, and for each tree observations and measurements could be provided any number of times using the form defined by the manager.
 
 ### Features
 
-Point, lines, or polygons in layer, e.g. “Household @ location X,Y”, “Forest plot 145-876”. Each includes a geometry (location, shape) and zero or more [observations](#observations). Feature may be added to a layer by contributors and/or loaded in bulk by project managers.
+Point, lines, or polygons in a layer, e.g. “Household @ location X,Y”, “Forest plot 145-876”. Each includes a geometry (location, shape) and zero or more [observations](#observations). Features may be added to a layer by contributors collecting data and/or imported in advance by project managers depending on the type of project.
 
 #### Observations
 
