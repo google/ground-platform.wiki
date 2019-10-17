@@ -95,6 +95,8 @@ Users with read-only access to the entire project. If the manager sets the proje
 
 Putting it all together, we end up with the following (simplified) hierarchy:
 
-<img src="https://raw.githubusercontent.com/wiki/google/ground-platform/Key-Concepts.png" alt="Ground Key Concepts" width="50%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/google/ground-platform/Key-Concepts.png" alt="Ground Key Concepts" width="75%">
+</p>
 
 For help interpreting the cardinality in the above diagram, see also [Crow's Foot Notation](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model#Crow's_foot_notation) on Wikipedia.
