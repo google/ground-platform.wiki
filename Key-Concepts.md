@@ -86,3 +86,10 @@ Contributors may modify features and observations they own (i.e., ones they them
 ## Viewers
 
 Users with read-only access to the entire project. If the manager sets the project as public, anyone (including anonymous users) may be viewers.
+
+# Diagram
+
+Putting it all together:
+
+<img src="https://raw.githubusercontent.com/wiki/google/ground-platform/Key-Concepts.png" alt="Ground Key Concepts" width="50%">
+
