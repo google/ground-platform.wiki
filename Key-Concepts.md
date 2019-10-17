@@ -2,7 +2,7 @@ This page describes user-visible concepts presented throughout Ground. Implement
 
 # Overview
 
-In Ground, all data and configuration is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-manager).
+In Ground, all data and configuration is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
 
 In a nutshell, the main hierarchy of entities or "things" is as follows:
 
@@ -35,7 +35,9 @@ Project: "Local area survey"
 ```
 </details>
 
-# Project
+# Entities
+
+## Project
 
 A data collection project, consisting of a map with a title, description, sharing options, configuration, and the entities described here.
 
@@ -49,17 +51,17 @@ A layer is a collection of vector map features (points, lines, and polygons) sho
 
 > _Layers_ were previously referred to as _Feature types_ and may still appear as such in code and older demo db instances. The two are still roughly synonymous, but their usage may diverge over time given they have slightly different scopes.
 
-### Form
+## Form
 
 For each layer, managers may also design a form to be used by contributors for providing [observations](#observations) about features in the associated layer. For example, if managers define a form for a "Trees" layer, each point feature in the layer would represent a tree, and for each tree observations and measurements could be provided any number of times using the form defined by the manager.
 
-### Features
+## Features
 
 Point, lines, or polygons in a layer, e.g. “Household @ location X,Y”, “Forest plot 145-876”. Each includes a geometry (location, shape) and zero or more [observations](#observations). Features may be added to a layer by contributors collecting data and/or imported in advance by project managers depending on the type of project.
 
-#### Observations
+## Observations
 
-Data about a particular feature, gathered by contributors using the [form](#form-layout) provided by the project manager.
+Data about a particular feature, gathered by contributors using the [form](#form) provided by the project manager.
 
 > _Observations_ were previously referred to as _Records_. This may still exist in some code and documentation; the two are synonymous.
 
@@ -67,19 +69,19 @@ Data about a particular feature, gathered by contributors using the [form](#form
 
 The following roles are defined per project unless otherwise stated.
 
-## Owner
+## Project owner
 
-The original creator of a project. Project owners are also automatically assigned the Manager role.
+The original creator of a project. Project owners are automatically also considered [managers](#project-managers).
 
-**Note:** Features and observations are also assigned an owner upon creation.
+**Note:** Features and observations are also assigned an owner upon creation. Omitting here for simplicity.
 
-## Managers
+## Project managers
 
-Can access all project configuration and sharing options for a specific project. In addition, they can do anything contributors can do, therefore all mentions of actions done by contributors also implicitly includes managers.
+Managers can access all project configuration and sharing options for a specific project, as well contribute data to a project like [contributors](#contributors).
 
 ## Contributors
 
-Depending on project sharing and layer options specified by managers, contributors can add features to existing map layers and/or observations to existing features.
+Depending on the layer configuration specified by project managers, contributors may add features to existing map layers, and/or they may add observations to existing features.
 
 Contributors are not allowed to see or edit the project configuration (layers, forms, sharing, etc.). Only managers can determine whether contributors may add new features and/or observations.
 
@@ -87,11 +89,12 @@ Contributors may modify features and observations they own (i.e., ones they them
 
 ## Viewers
 
-Users with read-only access to the entire project. If the manager sets the project as public, anyone (including anonymous users) may be viewers.
+Users with read-only access to the entire project. If the manager sets the project as public, anyone (including anonymous users) may act as viewers.
 
 # Diagram
 
-Putting it all together:
+Putting it all together, we end up with the following (simplified) hierarchy:
 
 <img src="https://raw.githubusercontent.com/wiki/google/ground-platform/Key-Concepts.png" alt="Ground Key Concepts" width="50%">
 
+For help interpreting the cardinality in the above diagram, see also [Crow's Foot Notation](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model#Crow's_foot_notation) on Wikipedia.
