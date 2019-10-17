@@ -2,7 +2,7 @@ This page describes user-visible concepts presented throughout Ground. Implement
 
 # Overview
 
-In Ground, all data and configuration is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
+In Ground, all data and configuration is associated with a [project](#project). Project consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
 
 In a nutshell, the main hierarchy of entities or "things" is as follows:
 
@@ -11,7 +11,7 @@ In a nutshell, the main hierarchy of entities or "things" is as follows:
     * [Features](#features) 
       * [Observations](#observations)
 
-See [diagram](#diagram) below for a more detailed overview.
+See [diagram](#diagram) below for a more detailed representation.
 
 <details>
 <summary>A ludicrously oversimplified example</summary>
@@ -39,7 +39,7 @@ Project: "Local area survey"
 
 ## Project
 
-A data collection project, consisting of a map with a title, description, sharing options, configuration, and the entities described here.
+A data collection project, consisting of a map with a title, description, sharing options, configuration, and the other entities described here.
 
 ## Layers
 
@@ -47,13 +47,13 @@ A layer is a collection of vector map features (points, lines, and polygons) sho
 
 * Import a set of "predefined" [features](#features) bulk when setting up the project.
 * Specify whether [contributors](#contributors) may also add points, lines, and/or polygons.
-* Define the default style (marker and color) to be used when new features are added by contributors or in bulk by managers.
+* Define the default style (marker and color) to be used when features are added by contributors or imported by managers.
 
-> _Layers_ were previously referred to as _Feature types_ and may still appear as such in code and older demo db instances. The two are still roughly synonymous, but their usage may diverge over time given they have slightly different scopes.
+> _Layers_ were previously referred to as _feature types_ and may still appear as such in code and older prototype database instances. In practice, the two are still synonymous, but their usage is expected diverge over time due to their slightly different definitions and scopes.
 
 ## Form
 
-For each layer, managers may also design a form to be used by contributors for providing [observations](#observations) about features in the associated layer. For example, if managers define a form for a "Trees" layer, each point feature in the layer would represent a tree, and for each tree observations and measurements could be provided any number of times using the form defined by the manager.
+For each layer, managers may also design a form to be used by contributors for providing [observations](#observations) about features in the associated layer. For example, a manager could create a layer called "Trees", in which case each point feature in that layer would represent a tree. If data collectors are also expected to collect data about trees, the manager could define a custom form to collect biophysical data (tree species, width, height, age, etc.). Contributors would then use that form to collect data about those trees. For each tree (i.e., feature in the "Trees" layer), the form can be completed any number times (multiple observations added to each feature), as would be the case for periodic remeasurement or crowd-sourcing, for example.
 
 ## Features
 
