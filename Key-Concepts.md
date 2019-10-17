@@ -2,7 +2,7 @@ This page describes user-visible concepts presented throughout Ground. Implement
 
 # Overview
 
-In Ground, all data and configuration is associated with a [project](#project). Project consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
+In Ground, all data and configuration is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
 
 In a nutshell, the main hierarchy of entities or "things" is as follows:
 
