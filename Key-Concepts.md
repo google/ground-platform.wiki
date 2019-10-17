@@ -2,7 +2,7 @@ This page describes user-visible concepts presented throughout Ground. Implement
 
 # Overview
 
-In Ground, all data and configuration is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
+In Ground, all data is associated with a [project](#project). Projects consists of one or more [layers](#layers), which in turn contain [features](#features) visible on a map. Depending on each layer's configuration, [contributors](#contributors) may be tasked with providing [observations](#observations) about each feature by completing a custom [form](#form) defined by a [project manager](#project-managers).
 
 In a nutshell, the main hierarchy of entities or "things" is as follows:
 
@@ -45,15 +45,15 @@ A data collection project, consisting of a map with a title, description, sharin
 
 A layer is a collection of vector map features (points, lines, and polygons) shown on the map. They are created and managed by [managers](#project-managers) of the project. Managers may perform the following operations with a layer:
 
-* Import a set of "predefined" [features](#features) bulk when setting up the project.
+* Import a set of "predefined" [features](#features). Features may be imported in bulk when setting up the project.
 * Specify whether [contributors](#contributors) may also add points, lines, and/or polygons.
 * Define the default style (marker and color) to be used when features are added by contributors or imported by managers.
 
-> _Layers_ were previously referred to as _feature types_ and may still appear as such in code and older prototype database instances. In practice, the two are still synonymous, but their usage is expected diverge over time due to their slightly different definitions and scopes.
+> _Layers_ were previously referred to as _feature types_ and may still appear as such in code and older prototype database instances. In practice, the two are currently synonymous, but their usage is expected to diverge over time.
 
 ## Form
 
-For each layer, managers may also design a form to be used by contributors for providing [observations](#observations) about features in the associated layer. For example, a manager could create a layer called "Trees", in which case each point feature in that layer would represent a tree. If data collectors are also expected to collect data about trees, the manager could define a custom form to collect biophysical data (tree species, width, height, age, etc.). Contributors would then use that form to collect data about those trees. For each tree (i.e., feature in the "Trees" layer), the form can be completed any number times (multiple observations added to each feature), as would be the case for periodic remeasurement or crowd-sourcing, for example.
+For each layer, managers may also design a form that contributors use to record [observations](#observations) about [features](#features). For example, a manager could create a layer called "Trees" in which each point feature represents a tree. If data collectors are expected to gather information about trees, the manager can define a custom form for collecting biophysical data about trees (tree species, width, height, age, etc.). Contributors then use the form to register their observations about trees in the field. For each tree (i.e., feature in the "Trees" layer), the form can be completed any number times (multiple observations can be added to each feature), in order to support periodic remeasurement or crowd-sourcing, for example.
 
 ## Features
 
@@ -85,11 +85,11 @@ Depending on the layer configuration specified by project managers, contributors
 
 Contributors are not allowed to see or edit the project configuration (layers, forms, sharing, etc.). Only managers can determine whether contributors may add new features and/or observations.
 
-Contributors may modify features and observations they own (i.e., ones they themselves added), but not those of others.
+By default, contributors are the owners of the features and observations that they add to a layer. Contributors may modify features and observations they own (i.e. ones they added), but not those of others.
 
 ## Viewers
 
-Users with read-only access to the entire project. If the manager sets the project as public, anyone (including anonymous users) may act as viewers.
+Users with read-only access to the project. If the manager sets the project as public, anyone (including anonymous users) may act as viewers.
 
 # Diagram
 
