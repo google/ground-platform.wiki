@@ -56,62 +56,51 @@ Path: `/projects/${projectId}`
 
 Project settings, form definitions, and ACLs defined by
 [project managers](https://github.com/google/ground-platform/wiki/Key-Concepts#project-managers)
-are stored in the "Project" document:
+are stored in a "Project" document.
+
+Illustrative example:
 
 ```javascript
-{
-  // Project title(s)
-  title: { ... },
-  // Project description(s).
-  description: { ... },
-  // Layers defined for this project.
+  title: { _: 'Project title' },
+  description: { _: 'Project description' },
+  owner: 'user1234',
   layers: {
-    // Keyed by layerId:
-    `${layerId}`: {
-      // Layer name(s).
-      name: { ... },
-      // Rendering order, with higher numbered layers appearing on top.
-      zIndex: ...,
-      // Form layouts/definitions.
+    layer001: {
+      name: { _: 'Layer name' },
+      zIndex: 1, // Higher z = drawn above other layers.
       forms: {
-        // Note: Clients currently only support a single form per layer.
-        `${formId}`: {
-          // Ordered list of form elements.
+        formId: {
           elements: [
             {
-              // UUID of form element.
-              id: `${elementId}`,
-              // Form field label(s).
-              label: { ... },
-              // Is this field required?
-              required: true | false,
-              // Type of form element.
-              type: "text_field" | "multiple_choice",
-              // For "multiple_choice" elements:
-              cardinality: "select_one" | "select_many",
-              // List of valid options, for "multiple_choice" elements only:
+              id: 'element001',
+              label: { _: 'Question 1' },
+              required: true,
+              type: 'text_field'
+            },
+            {
+              id: 'element002',
+              label: { _: 'Question 2' },
+              required: false,
+              type: 'multiple_choice',
+              cardinality: 'select_one',
               options: [
                 {
-                  // User-defined code to be used as value when selected.
-                  code: "...",
-                  // User-defined label(s) for a specific option.
-                  label: { ... }
+                  code: 'X',
+                  label: { _: 'Option 1' }
                 },
-                ...
-              ],
+                // More options...
+              ]
             },
-            ...
-          ],
-      },
-    },
+            // More elements...
+          ]
+        }
+      }
+    }
   },
-  // Object mapping users to project role.
   acl: {
-    `${userId}`: 
-      // User role, one of:
-      //  "viewer": Read-only access.
-      //  "contributor": May submit new features and observations.
-      //  "manager": May manage layers, form, schema.
-  },
-}
+    user001: 'viewer',
+    user002: 'contributor',
+    user003: 'manager',
+    // More users...
+  }
 ```
