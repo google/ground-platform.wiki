@@ -80,8 +80,8 @@ Illustrative example:
               cardinality: 'select_one',
               options: [
                 {
-                  code: 'X',
-                  label: { 'en': 'Option 1' }
+                  code: 'A',
+                  label: { 'en': 'Option A' }
                 },
                 // More options...
               ]
