@@ -17,11 +17,11 @@ Ground data is structured in Firestore as follows:
 
 <pre>
 📂 projects/
-  📄 <a href="#project">${projectId}</a>
+  📄 <a href="#projects">${projectId}</a>
   📂 features/
-    📄 <a href="#feature">${featureId}</a>
+    📄 <a href="#features">${featureId}</a>
   📂 observations/
-    📄 <a href="#observation">${observationId}</a>
+    📄 <a href="#observations">${observationId}</a>
 📂 users/
   📄 <a href="#user">${userId}</a>
 </pre>
@@ -45,7 +45,7 @@ associative arrays keyed by ISO-639 language code.
 
 ## Document structure
 
-### Project
+### Projects
 
 Path: `/projects/${projectId}`
 
@@ -101,3 +101,19 @@ Illustrative example:
   }
 }
 ```
+
+### Features
+
+```javascript
+{
+  location: {
+    latitude: -74.0060,
+    longitude: 40.7128
+  },
+  layerId: 'layer1234'
+}
+```
+
+### Observations
+
+TODO: Merge in description from https://github.com/google/ground-platform/issues/9.
