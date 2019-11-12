@@ -33,10 +33,9 @@ For definitions of terminology used throughout this document, see
 
 ### Missing data
 
-To minimize initial database setup, and to help make clients more robust to
-future changes to the evolving data structure, no collections, documents, or
-document fields should be required by clients. Instead, clients should either
-provide reasonable defaults, and when not possible, should fail gracefully by
+To minimize initial database setup, and to help make clients more resilient against
+future changes to the data structure, no collections, documents, or
+document fields should be required by clients. Instead, clients should provide reasonable defaults whenever possible, and, when not possible, should fail gracefully by
 ignoring the data in question.
 
 ### Multilingual strings
@@ -45,7 +44,7 @@ User-defined multilingual strings like `title` and `description` are stored as
 associative arrays keyed by ISO-639 language code.
 
 > Note: Since multilingual projects are not yet supported, `"_"` is used as an
-> interim language key. This may later be replace with the default language
+> interim language key. This may later be replaced with the default language
 > code.
 
 ## Document structure
