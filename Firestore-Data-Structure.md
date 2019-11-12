@@ -43,10 +43,6 @@ ignoring the data in question.
 User-defined multilingual strings like `title` and `description` are stored as
 associative arrays keyed by ISO-639 language code.
 
-> Note: Since multilingual projects are not yet supported, `"_"` is used as an
-> interim language key. This may later be replaced with the default language
-> code.
-
 ## Document structure
 
 ### Project
@@ -60,32 +56,32 @@ are stored in a "Project" document.
 Illustrative example:
 
 ```javascript
-  title: { _: 'Project title' },
-  description: { _: 'Project description' },
+  title: { 'en': 'Project title' },
+  description: { 'en': 'Project description' },
   owner: 'user1234',
   layers: {
     layer001: {
-      name: { _: 'Layer name' },
+      name: { 'en': 'Layer name' },
       zIndex: 1, // Higher z = drawn above other layers.
       forms: {
         formId: {
           elements: [
             {
               id: 'element001',
-              label: { _: 'Question 1' },
+              label: { 'en': 'Question 1' },
               required: true,
               type: 'text_field'
             },
             {
               id: 'element002',
-              label: { _: 'Question 2' },
+              label: { 'en': 'Question 2' },
               required: false,
               type: 'multiple_choice',
               cardinality: 'select_one',
               options: [
                 {
                   code: 'X',
-                  label: { _: 'Option 1' }
+                  label: { 'en': 'Option 1' }
                 },
                 // More options...
               ]
