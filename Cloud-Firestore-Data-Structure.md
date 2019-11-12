@@ -56,6 +56,7 @@ are stored in a "Project" document.
 Illustrative example:
 
 ```javascript
+{
   title: { 'en': 'Project title' },
   description: { 'en': 'Project description' },
   owner: 'user1234',
@@ -98,4 +99,5 @@ Illustrative example:
     user003: 'manager',
     // More users...
   }
+}
 ```
