@@ -1,6 +1,6 @@
 ## Overview
 
-This page describes how Ground data is structured in Cloud Firestore.
+This page describes how Ground data is structured in [Cloud Firestore](https://firebase.google.com/products/firestore/).
 
 It makes use of JavaScript pseudocode throughout, including
 `${templateLiterals}` and `// inline comments`. Some familiarity with these
