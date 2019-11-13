@@ -2,29 +2,22 @@
 
 This page describes how Ground data is structured in [Cloud Firestore](https://firebase.google.com/products/firestore/).
 
-It makes use of JavaScript pseudocode throughout, including
-`${templateLiterals}` and `// inline comments`. Some familiarity with these
-concepts is assumed.
+Cloud Firestore databases are composed of collections (📁) and  documents (📄). Collections may contain one or more documents, which themselves may can contain other collections, and so on, ad infinitum. For a full explanation see [Cloud Firestore Data Model](https://firebase.google.com/docs/firestore/data-model).
 
-## Database structure
-
-Cloud Firestore databases are composed of collections (📁). Collections consist
-of one or more documents (📄), which themselves may can contain other
-collections, and so on ad infinitum. Cloud Firestore's data model is described
-in detail at https://firebase.google.com/docs/firestore/data-model.
-
-Ground data is structured in Firestore as follows:
+Ground data is organized in Cloud Firestore as follows:
 
 <pre>
-📂 projects/
-  📄 <a href="#projects">${projectId}</a>
-  📂 features/
-    📄 <a href="#features">${featureId}</a>
-  📂 observations/
-    📄 <a href="#observations">${observationId}</a>
-📂 users/
-  📄 <a href="#user">${userId}</a>
+📂<a href="#projects">projects/</a>
+  📄${projectId}
+    📂<a href="#features">features/</a>
+      📄${featureId}
+    📂<a href="#observations">observations/</a>
+      📄${observationId}
+📂<a href="#users">users/</a>
+  📄${userId}
 </pre>
+
+Where `${projectId}`, `${featureId}`, `${observationId}`, etc., indicate zero or more documents keyed by auto-generated UUIDs.
 
 ## General concepts
 
