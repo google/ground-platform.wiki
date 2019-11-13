@@ -1,37 +1,25 @@
-## Overview
+This page describes how Ground data is structured in [Cloud Firestore](https://firebase.google.com/products/firestore/). For definitions of terminology used throughout this document, please refer to [Key Concepts](Key-Concepts).
 
-This page describes how Ground data is structured in [Cloud Firestore](https://firebase.google.com/products/firestore/).
+## Database hierarchy
 
 Cloud Firestore databases are composed of collections (📁) and  documents (📄). Collections may contain one or more documents, which themselves may can contain other collections, and so on, ad infinitum. For a full explanation see [Cloud Firestore Data Model](https://firebase.google.com/docs/firestore/data-model).
 
 Ground data is organized in Cloud Firestore as follows:
 
 <pre>
-📂<a href="#projects">projects/</a>
+📂<a href="#project-documents">projects/</a>
   📄${projectId}
-    📂<a href="#features">features/</a>
+    📂<a href="#feature-documents">features/</a>
       📄${featureId}
-    📂<a href="#observations">observations/</a>
+    📂<a href="#observation-documents">observations/</a>
       📄${observationId}
-📂<a href="#users">users/</a>
+📂<a href="#user-documents">users/</a>
   📄${userId}
 </pre>
 
 Where `${projectId}`, `${featureId}`, `${observationId}`, etc., indicate zero or more documents keyed by auto-generated UUIDs.
 
-## General concepts
-
-For definitions of terminology used throughout this document, see
-[Key Concepts](Key-Concepts).
-
-### Missing data
-
-To minimize initial database setup, and to help make clients more resilient against
-future changes to the data structure, no collections, documents, or
-document fields should be required by clients. Instead, clients should provide reasonable defaults whenever possible, and, when not possible, should fail gracefully by
-ignoring the data in question.
-
-### Multilingual strings
+## User-controlled i18n
 
 User-defined multilingual strings like `title` and `description` are stored as
 associative arrays keyed by ISO-639 language code.
@@ -39,14 +27,10 @@ associative arrays keyed by ISO-639 language code.
 ## Document structure
 
 ### Projects
-
 Path: `/projects/${projectId}`
 
 Project settings, form definitions, and ACLs defined by
-[project managers](https://github.com/google/ground-platform/wiki/Key-Concepts#project-managers)
-are stored in a "Project" document.
-
-Illustrative example:
+[project managers](https://github.com/google/ground-platform/wiki/Key-Concepts#project-managers) are stored in documents with the following structure:
 
 ```javascript
 {
@@ -56,7 +40,7 @@ Illustrative example:
   layers: {
     layer001: {
       name: { 'en': 'Layer name' },
-      zIndex: 1, // Higher z = drawn above other layers.
+      zIndex: 1,
       forms: {
         formId: {
           elements: [
