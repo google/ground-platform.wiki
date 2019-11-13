@@ -8,18 +8,18 @@ Ground data is organized in Cloud Firestore as follows:
 
 <pre>
 📂<a href="#project-documents">projects/</a>
-  📄${projectId}
+  📄project001
     📂<a href="#feature-documents">features/</a>
-      📄${featureId}
+      📄feature001
     📂<a href="#observation-documents">observations/</a>
-      📄${observationId}
+      📄observation001
 📂<a href="#user-documents">users/</a>
-  📄${userId}
+  📄user001
 </pre>
 
-Where `${projectId}`, `${featureId}`, `${observationId}`, etc., indicate zero or more documents keyed by auto-generated UUIDs.
+Where `project001`, `feature001`, `observation001`, etc., represent auto-generated UUIDs of zero or more related documents.
 
-## User-controlled i18n
+## User-defined i18n
 
 User-defined multilingual strings like `title` and `description` are stored as
 associative arrays keyed by ISO-639 language code.
@@ -27,10 +27,10 @@ associative arrays keyed by ISO-639 language code.
 ## Document structure
 
 ### Projects
+
 Path: `/projects/${projectId}`
 
-Project settings, form definitions, and ACLs defined by
-[project managers](https://github.com/google/ground-platform/wiki/Key-Concepts#project-managers) are stored in documents with the following structure:
+Project settings, form definitions, and ACLs defined by [project managers](https://github.com/google/ground-platform/wiki/Key-Concepts#project-managers) are stored in documents with the following structure:
 
 ```javascript
 {
@@ -38,11 +38,11 @@ Project settings, form definitions, and ACLs defined by
   description: { 'en': 'Project description' },
   owner: 'user1234',
   layers: {
-    layer001: {
+    'layer001': {
       name: { 'en': 'Layer name' },
       zIndex: 1,
       forms: {
-        formId: {
+        'form001': {
           elements: [
             {
               id: 'element001',
@@ -61,10 +61,10 @@ Project settings, form definitions, and ACLs defined by
                   code: 'A',
                   label: { 'en': 'Option A' }
                 },
-                // More options...
+                // ...
               ]
             },
-            // More elements...
+            // ...
           ]
         }
       }
@@ -74,12 +74,14 @@ Project settings, form definitions, and ACLs defined by
     user001: 'viewer',
     user002: 'contributor',
     user003: 'manager',
-    // More users...
+    // ...
   }
 }
 ```
 
 ### Features
+
+Path: `/projects/${projectId}/features/${featureId}`
 
 ```javascript
 {
@@ -93,4 +95,32 @@ Project settings, form definitions, and ACLs defined by
 
 ### Observations
 
-TODO: Merge in description from https://github.com/google/ground-platform/issues/9.
+Path: `/projects/${projectId}/observations/${observationId}`
+
+```javascript
+{
+  featureId: 'feature123'
+  formId: 'form001',
+  responses: {
+    'element001': 'Response text',  // For 'text_field  elements.
+    'element002': ['A', 'B'],       // For 'multiple_choice' elements.
+    // ...
+  }
+  created: <AUDIT_METADATA>,
+  modified: <AUDIT_METADATA>
+}
+```
+
+Where `<AUDIT_METADATA>` contains user details and [timestamps](https://googleapis.dev/nodejs/firestore/latest/Timestamp.html) for creation and last modification:
+
+```javascript
+{
+  user: {
+    id: ...,
+    displayName: ...,
+    email: ...
+  },
+  clientTimestamp: ...,
+  serverTimestamp: ...
+}
+````
