@@ -43,29 +43,30 @@ Project settings, form definitions, and ACLs defined by [project managers](https
       zIndex: 1,
       forms: {
         'form001': {
-          elements: [
-            {
-              id: 'element001',
+          elements: {
+            'element001': {
+              index: 0,
               label: { 'en': 'Question 1' },
               required: true,
               type: 'text_field'
             },
-            {
-              id: 'element002',
+            'element002': {
+              index: 1,
               label: { 'en': 'Question 2' },
               required: false,
               type: 'multiple_choice',
               cardinality: 'select_one',
-              options: [
-                {
+              options: {
+                option001: {
+                  index: 0,
                   code: 'A',
                   label: { 'en': 'Option A' }
                 },
                 // ...
-              ]
+              }
             },
             // ...
-          ]
+          }
         }
       }
     }
