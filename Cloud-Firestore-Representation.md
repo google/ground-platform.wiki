@@ -107,12 +107,12 @@ Path: `/projects/${projectId}/observations/${observationId}`
     'element002': ['A', 'B'],       // For 'multiple_choice' elements.
     // ...
   }
-  created: <AUDIT_METADATA>,
-  modified: <AUDIT_METADATA>
+  created: <AUDIT_INFO>,
+  lastModified: <AUDIT_INFO>
 }
 ```
 
-Where `<AUDIT_METADATA>` contains user details and [timestamps](https://googleapis.dev/nodejs/firestore/latest/Timestamp.html) for creation and last modification:
+Where `<AUDIT_INFO>` contains user details and [timestamps](https://googleapis.dev/nodejs/firestore/latest/Timestamp.html) for creation and last modification:
 
 ```javascript
 {
