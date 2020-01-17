@@ -1,6 +1,6 @@
 This page describes how Ground data is structured in [Cloud Firestore](https://firebase.google.com/products/firestore/). For definitions of terminology used throughout this document, please refer to [Key Concepts](Key-Concepts).
 
-## Database hierarchy
+## Collection hierarchy
 
 Cloud Firestore databases are composed of collections (📁) and  documents (📄). Collections may contain one or more documents, which themselves may can contain other collections, and so on, ad infinitum. For a full explanation see [Cloud Firestore Data Model](https://firebase.google.com/docs/firestore/data-model).
 
