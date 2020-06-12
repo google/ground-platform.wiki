@@ -86,7 +86,7 @@ Path: `/projects/${projectId}/features/${featureId}`
 
 ```javascript
 {
-  label: 'User-defined caption',
+  caption: 'User-defined label',
   location: {
     latitude: -74.0060,
     longitude: 40.7128
