@@ -40,7 +40,7 @@ Project settings, form definitions, and ACLs defined by [project managers](https
   layers: {
     'layer001': {
       name: { 'en': 'Layer name' },
-      zIndex: 1,
+      index: 1,
       forms: {
         'form001': {
           elements: {
