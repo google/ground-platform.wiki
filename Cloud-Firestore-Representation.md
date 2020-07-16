@@ -7,14 +7,14 @@ Cloud Firestore databases are composed of collections (📁) and  documents (�
 Ground data is organized in Cloud Firestore as follows:
 
 <pre>
-📂<a href="#project-documents">projects/</a>
-  📄project001
-    📂<a href="#feature-documents">features/</a>
-      📄feature001
-    📂<a href="#observation-documents">observations/</a>
-      📄observation001
-📂<a href="#user-documents">users/</a>
-  📄user001
+📂 <a href="#project-documents">projects/</a>
+  📄 project001
+    📂 <a href="#feature-documents">features/</a>
+      📄 feature001
+    📂 <a href="#observation-documents">observations/</a>
+      📄 observation001
+📂 <a href="#user-documents">users/</a>
+  📄 user001
 </pre>
 
 Where `project001`, `feature001`, `observation001`, etc., represent auto-generated UUIDs of zero or more related documents.
