@@ -41,7 +41,9 @@ Project settings, form definitions, and ACLs defined by [project managers](https
     'layer001': {
       name: { 'en': 'Layer name' },
       index: 1,
-      color: '#rrggbb',
+      defaultStyle: {
+        color: '#rrggbb',
+      },
       forms: {
         'form001': {
           elements: {
