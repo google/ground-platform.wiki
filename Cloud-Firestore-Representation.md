@@ -129,3 +129,10 @@ Where `<AUDIT_INFO>` contains user details and [timestamps](https://googleapis.d
   serverTimestamp: ...
 }
 ````
+
+### Responses
+
+Format for photo responses: 
+```
+uploaded_media/{project_id}/{form_id}/{feature_id}/{UUID.jpg}
+```
