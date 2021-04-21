@@ -14,8 +14,6 @@
   limitations under the License.
 -->
 
-# Firebase implementation overview
-
 The default implementation of Ground relies on several services provided by the Firebase platform, including authentication, analytics, and data storage and retrieval. 
 
 Currently, Ground uses the following Firebase components:
