@@ -17,14 +17,13 @@
 <!---
 TODO: link to Android architecture docs after https://github.com/google/ground-android/pull/630 is merged.
 -->
-Ground is made up of three primary components: a [Firebase backend](https://github.com/google/ground-platform/wiki/Firebase-implementation-overview), an [Angular web app](https://github.com/google/ground-platform/wiki/Ground-web-app-architecture), and a native Android app.
+Ground is primarily made up of three components: an [Angular web app](https://github.com/google/ground-platform/wiki/Ground-web-app-architecture), a native Android app, and Cloud Functions and configuration hosted in [Firebase](https://github.com/google/ground-platform/wiki/Firebase-implementation-overview), .
 
 <!---
 Editable diagram source:  https://docs.google.com/drawings/d/1xUtCkWZTDHkf77M_50EIO0n75LBitSad3pebvJM-jdw
 -->
 
-![Ground platform diagram](https://github.com/google/ground-platform/blob/master/architecture-docs/ground-platform-diagram.png)
+![Ground architecture](https://github.com/google/ground-platform/blob/master/architecture-docs/ground-platform-diagram.png)
 
 
-
-For more information Ground, also check out the [Key Concepts](https://github.com/google/ground-platform/wiki/Key-Concepts) and [Cloud Firestore Representation](https://github.com/google/ground-platform/wiki/Cloud-Firestore-Representation) pages in Ground platform Wiki.
+For more information Ground, also check out[Key Concepts](https://github.com/google/ground-platform/wiki/Key-Concepts) in Ground platform Wiki.
