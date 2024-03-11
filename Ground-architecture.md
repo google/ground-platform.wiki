@@ -26,4 +26,4 @@ Editable diagram source:  https://docs.google.com/drawings/d/1xUtCkWZTDHkf77M_50
 ![Ground architecture](https://github.com/google/ground-platform/blob/master/architecture-docs/ground-platform-diagram.png)
 
 
-For more information Ground, also check out[Key Concepts](https://github.com/google/ground-platform/wiki/Key-Concepts) in Ground platform Wiki.
+For more information Ground, also check out [Key Concepts](https://github.com/google/ground-platform/wiki/Key-Concepts) in Ground platform Wiki.
