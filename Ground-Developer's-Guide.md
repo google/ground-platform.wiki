@@ -56,6 +56,10 @@ Switch to the ground-platform dir with:
 To install dependencies, build, and run the Ground web app and Cloud Functions
 locally in the Firebase Local Emulator Suite, run:
 
+```bash
+npm run start:local
+```
+
 Once the local server is ready, access the web app at
 [http://localhost:5000](http://localhost:5000). For development, and
 testing, the Firebase Emulator Suite UI is accessible at http://localhost:4000.
@@ -320,8 +324,12 @@ as the value of the regexp field in the regexp document.
 To build and deploy the web app, Cloud Functions, and other Ground Firebase
 services, from the command line, run:
 
+```bash
+cd ~/Ground/ground-platform && npm run deploy:dev --project=<project-id>
+```
+
 Once the deployment is complete, the Ground web app will be accessible at
-https://<project-id>.web.app
+https://`<project-id>`.web.app
 
 **Note**: We recommend creating separate projects for your dev and prod environments. If you're not contributing to Ground, you can typically deploy directly to your prod environment.
 
