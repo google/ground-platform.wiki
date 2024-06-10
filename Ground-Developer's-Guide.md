@@ -87,7 +87,7 @@ to save the updated demo data to the local filesystem for use on the next run.
 To run Ground in an Android emulator with the Firebase emulators started above:
 
   1. [Create an AVD](/studio/run/managing-avds#createavd), selecting an image with
-  Play Service, as indicated by the "Play" icon next to the image.
+  Play Services, as indicated by the "Play" icon next to the image.
 1. Wait for Gradle sync to complete if it hasn't already finished.
 1. In the top menu, click **Build > Select Build Variant…**
 1. Under the Build Variants panel, change the **Active Build Variant** for
