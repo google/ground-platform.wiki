@@ -58,6 +58,10 @@ project without first testing locally, you can skip this section.
 
 Switch to the ground-platform dir with:
 
+```bash
+cd ~/Ground/ground-platform
+```
+
 To install dependencies, build, and run the Ground web app and Cloud Functions
 locally in the Firebase Local Emulator Suite, run:
 
