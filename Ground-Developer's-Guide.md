@@ -384,13 +384,17 @@ As a community contributor, you must push code changes to your own fork of the m
 1. Update your local clones set up earlier in this guide to point to your new fork. For web, Cloud Functions, and other hosted components:
 
 ```bash
-cd ~/Ground/ground-platform && git remote rename origin upstream && git remote add origin https://github.com/<user>/ground-platform.git
+cd ~/Ground/ground-platform
+git remote rename origin upstream
+git remote add origin https://github.com/<user>/ground-platform.git
 ```
 
-	For Android:
+For Android:
 
 ```bash
-cd ~/Ground/ground-android && git remote rename origin upstream && git remote add origin https://github.com/<user>/ground-android.git
+cd ~/Ground/ground-android
+git remote rename origin upstream
+git remote add origin https://github.com/<user>/ground-android.git
 ```
 
 Where `<user>` is your GitHub username.
