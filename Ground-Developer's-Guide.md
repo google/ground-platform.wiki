@@ -259,6 +259,13 @@ Firebase. A debug key is generated automatically the first time you build an app
 in Android studio. If this is your first time building an Android app, run the
 following to generate a new debug build key if one doesn't already exist:
 
+```bash
+cd ~/.android
+[ ! -e debug.keystore ] && keytool -genkey -v -keystore debug.keystore -storepass android -alias \
+  androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
+  -dname "C=US, O=Android, CN=Android Debug"
+```
+
 Once you have the key for your app, add it to Firebase:
 
 1. From the left nav on the Firebase project page, click **Project Overview**.
@@ -271,6 +278,9 @@ Once you have the key for your app, add it to Firebase:
   1. _Debug 	signing certificate SHA-1_: still in the `~/.android` directory, run
     the following command the display your debug key's fingerprint:
 
+```bash
+keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android
+```
 		Copy and paste SHA-1 certificate fingerprint displayed there.
 
 1. Click **Register app**.
@@ -373,7 +383,15 @@ As a community contributor, you must push code changes to your own fork of the m
 1. Fork [google/ground-platform](https://github.com/google/ground-platform/fork) and/or [google/ground-android](https://github.com/google/ground-android/fork), depending on whether you will be making changes to the web and/or Android apps, respectively.
 1. Update your local clones set up earlier in this guide to point to your new fork. For web, Cloud Functions, and other hosted components:
 
+```bash
+cd ~/Ground/ground-platform && git remote rename origin upstream && git remote add origin https://github.com/<user>/ground-platform.git
+```
+
 	For Android:
+
+```bash
+cd ~/Ground/ground-android && git remote rename origin upstream && git remote add origin https://github.com/<user>/ground-android.git
+```
 
 Where `<user>` is your GitHub username.
 
@@ -392,6 +410,10 @@ Before you begin making code changes, create a branch for the change you're abou
 **Maintainers**: Omit "upstream master".
 
 Next, create a branch with names of the form `<user>/<issue-no>/<short-desc>`. For example:
+
+```bash
+git checkout -b user/1234/fix-save-button
+```
 
 #### Writing and testing code
 
