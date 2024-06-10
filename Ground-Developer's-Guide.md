@@ -36,7 +36,8 @@ and your work, for example:
 Then, clone the source code from GitHub to that directory by running:
 
 ```bash
-git clone https://github.com/google/ground-platform.git && git clone https://github.com/google/ground-android.git
+git clone https://github.com/google/ground-platform.git
+git clone https://github.com/google/ground-android.git
 ```
 
 ### Create Android Studio project 
