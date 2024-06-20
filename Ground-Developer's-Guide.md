@@ -49,7 +49,7 @@ git clone https://github.com/google/ground-platform.git
 git clone https://github.com/google/ground-android.git
 ```
 
-### Create Android Studio project 
+### Create Android Studio project
 
 1. Open Android Studio
 1. In the welcome screen, click **Open**
@@ -61,13 +61,13 @@ git clone https://github.com/google/ground-android.git
 
 Follow steps in this section to quickly test Ground without setting up a Firebase project. If you want to deploy to your own dev or prod Firebase project without first testing locally, you can skip this section.
 
-### Run the web app and Firebase emulator locally 
+### Run the web app locally 
 
 `cd` into the `ground-platform` repo and follow instructions in [README.md](https://github.com/google/ground-platform/blob/master/README.md).
 
-### Run the Android app against the local Firebase emulator 
+### Run the Android app locally
 
-To run Ground in an Android emulator with the Firebase emulators started above:
+To run Ground in an Android emulator using the Firebase emulators started above:
 
   1. [Create an AVD](/studio/run/managing-avds#createavd), selecting an image with
   Play Services, as indicated by the "Play" icon next to the image.
@@ -324,17 +324,29 @@ as the value of the regexp field in the regexp document.
 
 #### Build and deploy the web app and backend
 
-To build and deploy the web app, Cloud Functions, and other Ground Firebase
-services, from the command line, run:
+Navigate back to your the `ground-platform` repo clone:
 
 ```bash
-cd ~/Ground/ground-platform && npm run deploy:dev --project=<project-id>
+cd ~/Ground/ground-platform
+```
+
+If you haven't already done so when running the app locally, run:
+
+```bash
+npm run ci
+```
+
+You may then build and deploy the web app, Cloud Functions, and other Ground Firebase
+services by running:
+
+````bash
+npm run build-and-deploy --config=dev --project=<project-id>
 ```
 
 Once the deployment is complete, the Ground web app will be accessible at
 https://`<project-id>`.web.app
 
-**Note**: We recommend creating separate projects for your dev and prod environments. If you're not contributing to Ground, you can typically deploy directly to your prod environment.
+**Note**: We recommend creating and maintaining separate Firebase projects for your dev and prod environments.
 
 #### Android app
 
