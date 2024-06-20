@@ -459,7 +459,7 @@ XL = 10 days or more
 
 #### User can't sign in to the Ground web or mobile app
 
-Make sure that you've added the user to the passlist as described above and that the user is using the same email address that's in the passlist to log in to the app. Ensure capitalization and punctuation exactly match the format used by the user to log in.
+Make sure that you've added the user to the passlist as described above and that the user is using the same email address that's in the passlist to log in to the app. Ensure capitalization and punctuation exactly match the format used by the user to log in.  Ensure capitalization and punctuation exactly match the format used by the user to log in.
 
 #### Users don't see my survey in the Android app
 
