@@ -59,42 +59,11 @@ git clone https://github.com/google/ground-android.git
 
 ## Run locally (optional) 
 
-Follow steps in this section to quickly test Ground without setting up a
-Firebase project. If you only want to deploy to your own dev or prod Firebase
-project without first testing locally, you can skip this section.
+Follow steps in this section to quickly test Ground without setting up a Firebase project. If you want to deploy to your own dev or prod Firebase project without first testing locally, you can skip this section.
 
 ### Run the web app and Firebase emulator locally 
 
-Switch to the ground-platform dir with:
-
-```bash
-cd ~/Ground/ground-platform
-```
-
-To install dependencies and build the Ground web app and Cloud Functions, run:
-
-```bash
-npm run ci
-```
-
-They can then be run locally in the Firebase Local Emulator Suite:
-
-```bash
-npm run start:local
-```
-
-Once the local server is ready, access the web app at
-[http://localhost:5000](http://localhost:5000). For development, and
-testing, the Firebase Emulator Suite UI is accessible at http://localhost:4000.
-Changes to the web app in `web/` and to Cloud Functions in `functions/` are
-automatically rebuilt and reloaded on save.
-
-**Note**: The local build variant does not require API keys to run, so you can
-expect to see warnings related to missing API keys. Authentication is also
-disabled.
-
-The local emulator is preloaded with a demo survey. Run `npm run export:local`
-to save the updated demo data to the local filesystem for use on the next run.
+`cd` into the `ground-platform` repo and follow instructions in [README.md](https://github.com/google/ground-platform/blob/master/README.md).
 
 ### Run the Android app against the local Firebase emulator 
 
