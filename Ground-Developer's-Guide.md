@@ -2,6 +2,8 @@ This guide explains how to build, deploy, and contribute to the Ground web and
 Android apps. This includes building both apps from source code hosted on
 GitHub, as well as setting up and deploying to your own Firebase project.
 
+## First-time setup
+
 ### Requirements
 
 To build Ground from source code you will need the following:
@@ -19,8 +21,8 @@ instructions found there:
 
 - [git](https://www.git-scm.com/downloads)
 - [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)
-- [OpenJDK 21](https://jdk.java.net/21/)
-- [Android Studio](/studio)
+- [JDK 21](https://www.oracle.com/it/java/technologies/downloads/#java21) or equivalent
+- [Android Studio](https://developer.android.com/studio)
 
 ***Note for Window users:*** Commands in this guide only work with the command-line Git Bash. Git Bash is included with git for Windows.
 
@@ -36,7 +38,11 @@ nvm alias default 18
 To keep your work organized, create a directory to hold the Ground source code
 and your work, for example:
 
-Then, clone the source code from GitHub to that directory by running:
+```bash
+mkdir Ground
+```
+
+Then clone the source code from GitHub to that directory by running:
 
 ```bash
 git clone https://github.com/google/ground-platform.git
@@ -65,8 +71,13 @@ Switch to the ground-platform dir with:
 cd ~/Ground/ground-platform
 ```
 
-To install dependencies, build, and run the Ground web app and Cloud Functions
-locally in the Firebase Local Emulator Suite, run:
+To install dependencies and build the Ground web app and Cloud Functions, run:
+
+```bash
+npm run ci
+```
+
+They can then be run locally in the Firebase Local Emulator Suite:
 
 ```bash
 npm run start:local
