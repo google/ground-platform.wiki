@@ -264,7 +264,8 @@ Once you have the key for your app, add it to Firebase:
 ```bash
 keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android
 ```
-		Copy and paste SHA-1 certificate fingerprint displayed there.
+
+Copy and paste SHA-1 certificate fingerprint in the resulting output, then:
 
 1. Click **Register app**.
 1. Click **Download google-services.json** and select the
