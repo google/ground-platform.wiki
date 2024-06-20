@@ -39,8 +39,10 @@ To keep your work organized, create a directory to hold the Ground source code
 and your work, for example:
 
 ```bash
-mkdir Ground
+mkdir ~/ground
 ```
+
+If you use a different path, use it instead of `~/ground` in the examples which follow.
 
 Then clone the source code from GitHub to that directory by running:
 
@@ -53,8 +55,7 @@ git clone https://github.com/google/ground-android.git
 
 1. Open Android Studio
 1. In the welcome screen, click **Open**
-  1. Select `~/Ground/ground-android` (or whatever location you used when you cloned
-  the source code from GitHub).
+  1. Select `~/ground/ground-android`
 1. When prompted, click **Trust Project**
 
 ## Run locally (optional) 
@@ -229,7 +230,7 @@ it to your Firebase project. To add the web app, complete the following steps:
 1. In the _Your apps_ section, scroll down to the web app you created.
 1. In the _SDK setup and configuration_ section, select **Config**.
 1. Copy and paste the code snippet into a new file in
-  `~/Ground/ground-platform/web/keys/<project-id>/firebase-config.js`, which
+  `~/ground/ground-platform/web/keys/<project-id>/firebase-config.js`, where
   <project-id> is the id of your Firebase project.
 
 #### Register the Android app
@@ -267,12 +268,12 @@ keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass andr
 
 Copy and paste SHA-1 certificate fingerprint in the resulting output, then:
 
-1. Click **Register app**.
+1. Click **Register app**
 1. Click **Download google-services.json** and select the
-  `~/Ground/ground-android/ground/src/debug/dev` directory.
-1. Click **Next**.
-1. Click **Next**.
-1. Click **Continue to console**.
+  `~/ground/ground-android/ground/src/debug/dev` directory
+1. Click **Next**
+1. Click **Next**
+1. Click **Continue to console**
 
 #### Enable Google Maps APIs
 
@@ -327,7 +328,7 @@ as the value of the regexp field in the regexp document.
 Navigate back to your the `ground-platform` repo clone:
 
 ```bash
-cd ~/Ground/ground-platform
+cd ~/ground/ground-platform
 ```
 
 If you haven't already done so when running the app locally, run:
@@ -380,7 +381,7 @@ As a community contributor, you must push code changes to your own fork of the m
 1. Update your local clones set up earlier in this guide to point to your new fork. For web, Cloud Functions, and other hosted components:
 
 ```bash
-cd ~/Ground/ground-platform
+cd ~/ground/ground-platform
 git remote rename origin upstream
 git remote add origin https://github.com/<user>/ground-platform.git
 ```
@@ -388,7 +389,7 @@ git remote add origin https://github.com/<user>/ground-platform.git
 For Android:
 
 ```bash
-cd ~/Ground/ground-android
+cd ~/ground/ground-android
 git remote rename origin upstream
 git remote add origin https://github.com/<user>/ground-android.git
 ```
