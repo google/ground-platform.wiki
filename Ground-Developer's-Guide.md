@@ -8,7 +8,7 @@ GitHub, as well as setting up and deploying to your own Firebase project.
 
 To build Ground from source code you will need the following:
 
-- A computer running macO, Linux, or Windows.
+- A computer running macOS, Linux, or Windows.
 - A basic understanding of command-line tools. You do not need to be proficient
   in Firebase, Angular, or Android development unless you want to modify or
   contribute to Ground's source code, but some knowledge of development tools
