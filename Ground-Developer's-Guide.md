@@ -334,7 +334,7 @@ cd ~/ground/ground-platform
 If you haven't already done so when running the app locally, run:
 
 ```bash
-npm run ci
+npm run ci-all
 ```
 
 You may then build and deploy the web app, Cloud Functions, and other Ground Firebase
