@@ -340,7 +340,7 @@ npm run ci
 You may then build and deploy the web app, Cloud Functions, and other Ground Firebase
 services by running:
 
-````bash
+```bash
 npm run build-and-deploy --config=dev --project=<project-id>
 ```
 
