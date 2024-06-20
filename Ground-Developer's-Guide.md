@@ -1,16 +1,12 @@
-## Overview
-
 This guide explains how to build, deploy, and contribute to the Ground web and
 Android apps. This includes building both apps from source code hosted on
 GitHub, as well as setting up and deploying to your own Firebase project.
 
-### Prerequisites
+### Requirements
 
 To build Ground from source code you will need the following:
 
-- A computer running macOS or Linux. Building and deploying from Windows is not
-  yet supported (see
-  [#1438](https://github.com/google/ground-platform/issues/1438)).
+- A computer running macO, Linux, or Windows.
 - A basic understanding of command-line tools. You do not need to be proficient
   in Firebase, Angular, or Android development unless you want to modify or
   contribute to Ground's source code, but some knowledge of development tools
@@ -26,7 +22,14 @@ instructions found there:
 - [OpenJDK 21](https://jdk.java.net/21/)
 - [Android Studio](/studio)
 
-Lastly, install Node.js by running the following in a terminal:
+***Note for Window users:*** Commands in this guide only work with the command-line Git Bash. Git Bash is included with git for Windows.
+
+Install Node 18 and set as default by running the following in a terminal:
+
+```bash
+nvm install 18
+nvm alias default 18
+```
 
 ### Get the source code 
 
