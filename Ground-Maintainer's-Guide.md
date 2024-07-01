@@ -33,5 +33,5 @@ cat /tmp/gnd-key.json
   [https://github.com/google/ground-platform/settings/secrets/actions](https://github.com/google/ground-platform/settings/secrets/actions)
   and update the `FIREBASE_SERVICE_ACCOUNT_GND_DEV` secret by just pasting the
   JSON object you copied in step 5.
-1. Save and Done. You can now rerun the failing GitHub Action.
+1. Save and Done. You can now rerun the failing GitHub Action [here](https://github.com/google/ground-platform/actions/workflows/firebase-deploy.yml).
 
