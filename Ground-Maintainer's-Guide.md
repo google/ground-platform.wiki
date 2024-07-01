@@ -16,7 +16,8 @@ Firebase
 1. Run the following command:
 
 ```shell
-gcloud iam service-accounts keys create /tmp/gnd-key.json --iam-account=<account-name>@appspot.gserviceaccount.com --project=<firebase-project>
+gcloud iam service-accounts keys create /tmp/gnd-key.json \
+   --iam-account=<account-name>@appspot.gserviceaccount.com --project=<firebase-project>
 ```
 
 1. This will create a new active service account key, writing credentials to
