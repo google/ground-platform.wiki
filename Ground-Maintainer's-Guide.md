@@ -11,17 +11,16 @@ To fix this, you need to renew the key for the service account used to deploy to
 Firebase
 
 1. Navigate to
-  https://console.cloud.google.com/iam-admin/serviceaccounts and select the dev service account.
-1. Open the service account of the same name. This is the service account responsible for deploying to Firebase Hosting via Github.
-1. Run the following command:
+  https://console.cloud.google.com/iam-admin/serviceaccounts and select the Ground dev project.
+1. Identify the service account with the description "Used by GitHub actions to deploy to Firebase".
+1. Run the following command using the project and service account identified in steps 1 and 2:
 
 ```shell
 gcloud iam service-accounts keys create /tmp/gnd-key.json \
-   --iam-account=<account-name>@appspot.gserviceaccount.com --project=<firebase-project>
+   --iam-account=<service-account>@appspot.gserviceaccount.com --project=<project name>
 ```
 
-1. This will create a new active service account key, writing credentials to
-  `/tmp/gnd-key.json`. Next, run:
+1. This will create a new active service account key, writing credentials to `/tmp/gnd-key.json`. Next, run:
 
 ```
 cat /tmp/gnd-key.json
