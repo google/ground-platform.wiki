@@ -9,12 +9,9 @@ GitHub, as well as setting up and deploying to your own Firebase project.
 To build Ground from source code you'll need:
 
 - A computer running macOS, Linux, or Windows.
-- A basic understanding of command-line tools. You do not need to be proficient
-  in Firebase, Angular, or Android development unless you want to modify or
-  contribute to Ground's source code, but some knowledge of development tools
-  and system administration will be helpful.
+- A [Google Cloud Billing account](https://cloud.google.com/billing/docs/how-to/manage-billing-account)
 
-### Set up your environment 
+### Set up your environment
 
 Install the following software packages by clicking each link and following the
 instructions found there:
@@ -24,16 +21,16 @@ instructions found there:
 - [JDK 21](https://www.oracle.com/it/java/technologies/downloads/#java21) or equivalent
 - [Android Studio](https://developer.android.com/studio)
 
-***Note for Window users:*** Commands in this guide only work with the command-line Git Bash. Git Bash is included with git for Windows.
+**_Note for Window users:_** Commands in this guide only work with the command-line Git Bash. Git Bash is included with Git for Windows.
 
-Install Node 18 and set as default by running the following in a terminal:
+Install Node 20 and set as default by running the following in a terminal:
 
 ```bash
-nvm install 18
-nvm alias default 18
+nvm install 20
+nvm alias default 20
 ```
 
-### Get the source code 
+### Get the source code
 
 To keep your work organized, create a directory to hold the Ground source code
 and your work, for example:
@@ -55,14 +52,14 @@ git clone https://github.com/google/ground-android.git
 
 1. Open Android Studio
 1. In the welcome screen, click **Open**
-  1. Select `~/ground/ground-android`
+1. Select `~/ground/ground-android`
 1. When prompted, click **Trust Project**
 
-## Run locally (optional) 
+## Run locally (optional)
 
 Follow steps in this section to quickly test Ground without setting up a Firebase project. If you want to deploy to your own dev or prod Firebase project without first testing locally, you can skip this section.
 
-### Run the web app locally 
+### Run the web app locally
 
 `cd` into the `ground-platform` repo and follow instructions in [README.md](https://github.com/google/ground-platform/blob/master/README.md).
 
@@ -70,19 +67,19 @@ Follow steps in this section to quickly test Ground without setting up a Firebas
 
 To run Ground in an Android emulator using the Firebase emulators started above:
 
-  1. [Create an AVD](/studio/run/managing-avds#createavd), selecting an image with
-  Play Services, as indicated by the "Play" icon next to the image.
+1. [Create an AVD](/studio/run/managing-avds#createavd), selecting an image with
+   Play Services, as indicated by the "Play" icon next to the image.
 1. Wait for Gradle sync to complete if it hasn't already finished.
 1. In the top menu, click **Build > Select Build Variant…**
 1. Under the Build Variants panel, change the **Active Build Variant** for
-  :ground to **localDebug**. The active variant for :sharedTest will change
-  automatically to match.
+   :ground to **localDebug**. The active variant for :sharedTest will change
+   automatically to match.
 1. In the top menu, click **Run > Run ‘ground'**. Alternatively, you can click
-  the "Run toolbar" button, or press ^R.
+   the "Run toolbar" button, or press ^R.
 
-## Build and deploy to Firebase 
+## Build and deploy to Firebase
 
-### Set up a Firebase project 
+### Set up a Firebase project
 
 In order to build and deploy Ground for production use, or to perform end-to-end
 testing during development, you need to have a
@@ -103,13 +100,11 @@ production instances of Ground.
 
 #### Create a Firebase project
 
-1. Log in to your Firebase account at
-  [https://console.firebase.google.com/](https://console.firebase.google.com/).
-
-  1. Click **Create a project**.
-1. Enter a human-readable project name, for example "Ground - Acme Corp"
-1. Accept the Terms of Service and click **Continue**.
-1. Click **Create project**.
+1. Log in to your Firebase account at [https://console.firebase.google.com/](https://console.firebase.google.com/).
+1. Click **Create a project**.
+1. Enter a human-readable project name, for example "Ground - Acme Corp", accept the Terms and click **Continue**.
+1. Make sure that Enable Google Analytics for this project is selected and click **Continue**.
+1. Create or select an Analytics account, accept the terms, and click **Create project**.
 
 #### Modify the Firebase billing plan
 
@@ -122,26 +117,24 @@ Pricing](https://firebase.google.com/pricing).
 To switch to the Blaze plan:
 
 1. From the left nav on the Firebase project page, click the gear icon next to
-  _Project Overview_ and select **Usage and billing** from the menu.
+   _Project Overview_ and select **Usage and billing**.
 1. Select the **Details & settings** tab.
 1. Click **Modify plan**.
 1. Under _Blaze Pay as you go_, click **Select plan**.
 1. Click **Purchase**.
 1. Click **Set a budget alert**, enter an amount, and click **Set budget
-  alert**.
+   alert**.
 
 #### Create a Firestore database
 
 Cloud Firestore is used for storing Ground user data. To create a database:
 
-1. From the left nav on the Firebase project page, select **Build > Firestore
-  Database**.
+1. From the left nav on the Firebase project page, select **Build > Firestore Database**.
 1. Click **Create database**.
-    1. Set name and location. For more information about selecting a location, see
-    [Location
-    considerations](https://cloud.google.com/storage/docs/locations#considerations).
-
-        1. Secure rules. Select **Start in production mode** and click **Create**.
+1. Leave Database ID as it is, select a _Location_ and click **Next**.
+   _For more information about selecting a location, see
+   [Location considerations](https://cloud.google.com/storage/docs/locations#considerations)_.
+1. Select **Start in production mode** and click **Create**.
 
 #### Create a Cloud Storage bucket
 
@@ -150,23 +143,22 @@ create a storage bucket:
 
 1. From the left nav on the Firebase project page, select **Build > Storage**.
 1. Click **Get started**.
-  1. Secure rules. Select **Start in production mode**.
-  1. Set Cloud Storage location and click **Done**. For more information about
-    selecting a location, see [Location
-    considerations](https://cloud.google.com/storage/docs/locations#considerations).
+1. Select a _Location_ and click **Continue**.
+   _For more information about selecting a location, see
+   [Location considerations](https://cloud.google.com/storage/docs/locations#considerations)_.
+1. Select **Start in production mode** and click **Create**.\
 
 #### Enable Google sign-in
 
 Ground relies on Firebase for its "Sign in with Google" functionality. To enable
 Google sign-in, complete the following steps:
 
-1. From the left nav on the Firebase project page, select **Build >
-  Authentication**.
+1. From the left nav on the Firebase project page, select **Build > Authentication**.
 1. Click **Get started**.
 1. In the _Sign-in providers_ list, select **Google**.
 1. Click the **Enable** toggle switch.
-1. Enter a public-facing project name, which will appear on the sign-in dialog,
-  for example "Ground - Acme Corporation".
+1. Enter a public-facing project name, which will appear on the sign-in dialog, for
+   example "Ground - Acme Corporation".
 1. Select an email address for sign-in-related issues.
 1. Click **Save**.
 
@@ -176,10 +168,10 @@ If you'd like to allow someone else to be able to administer and modify the
 Firebase project, grant them "owner" access by completing the following steps:
 
 1. From the left nav on the Firebase project page, click the settings gear next
-  to _Project Overview_ and select **Users and permissions**.
+   to _Project Overview_ and select **Users and permissions**.
 1. Click **Add member**.
 1. Enter the email address of the person you would like to add as a project
-  owner.
+   owner.
 1. From the _Role(s)_ list, select **Owner**.
 1. Click **Add member**.
 
@@ -193,22 +185,25 @@ Ground uses the Resize Images Firebase extension to automatically generate
 thumbnails of photos uploaded by data collectors. To install it, complete the
 following steps:
 
-  1. From the left nav on the Firebase project page, click Build > **Extensions**.
+1. From the left nav on the Firebase project page, click **Build > Extensions**.
+1. Click **Explore Extensions** and look for Resize Images.
+1. Click **Install in Firebase Console**.
+1. Select the correct Firebase instance.
+1. Click **Next**.
+1. Click **Fire Storage Enable**, then **Next**, then **Done**.
+1. Click Artifact Registry Enable.
+1. Click **Next**.
+1. Click **Next**.
+1. In the _Configure extension_ section, specify the following values exactly as
+   shown here:
 
-1. Click **Explore Extensions**
-1. Under _Resize Images_, click **Install**.
-1. Click **Next**.
-1. Activate required services
-1. Click **Next**.
-1. Click **Next**.
-  1. In the _Configure extension_ section, specify the following values exactly as
-  shown here:
-  - _Size of reduced images_: **200x200**
-  - _Deletion of original file_: **Don't delete**
-  - _Paths that contain images you want to resize (Optional)_: **/user-media**
-  - _Convert image to preferred types_: **original**
-1. Backfill: No
-1. Deselect "Activate events"
+- _Size of reduced images_: **200x200**
+- _Deletion of original file_: **Don't delete**
+- _Paths that contain images you want to resize (Optional)_: **/user-media**
+- _Convert image to preferred types_: **original**
+- _Backfill existing images_: **No**
+- Deselect **Enable events**
+
 1. Click **Install extension**
 
 #### Register the web app
@@ -217,21 +212,21 @@ In order for the Ground web app to access Firebase services, you must first add
 it to your Firebase project. To add the web app, complete the following steps:
 
 1. From the left nav on the Firebase project page, click **Project Overview**.
-1. Under _Get started by adding Firebase to your app_, click the web icon.
-  1. In the _App nickname_ field, enter a human-readable nickname for the web app,
-  for example "Ground - Acme Corp".
+1. Under _Get started by adding Firebase to your app_, click the web icon (</>).
+1. In the _App nickname_ field, enter a human-readable nickname for the web app,
+   for example "Ground - Acme Corp".
 1. Check the **Also set up Firebase Hosting for this app** box.
 1. Click **Register app**.
 1. Click **Next**.
 1. Click **Next**.
 1. Click **Continue to console**.
 1. From the left nav on the Firebase project page, click the settings gear next
-  to _Project Overview_ and select **Project settings**.
+   to _Project Overview_ and select **Config**.
 1. In the _Your apps_ section, scroll down to the web app you created.
 1. In the _SDK setup and configuration_ section, select **Config**.
 1. Copy and paste the code snippet into a new file in
-  `~/ground/ground-platform/web/keys/<project-id>/firebase-config.js`, where
-  <project-id> is the id of your Firebase project.
+   `~/ground/ground-platform/web/keys/<project-id>/firebase-config.js`, where
+   <project-id> is the id of your Firebase project.
 
 #### Register the Android app
 
@@ -253,14 +248,14 @@ cd ~/.android
 Once you have the key for your app, add it to Firebase:
 
 1. From the left nav on the Firebase project page, click **Project Overview**.
-1. Under _Get started by adding Firebase to your app_, click the Android icon.
-  If you're using an existing project, the icon will appear at the top of the
-  page directly under the Firebase project.
+1. Under _Get started by adding Firebase to your app_, click the Android icon.\
+   If you're using an existing project, the icon will appear at the top of the
+   page directly under the Firebase project.
 1. Under _Register app_, enter the following values:
-  1. _Android package name_: **com.google.android.ground**
-  1. _App nickname_: Enter any nickname you want
-  1. _Debug 	signing certificate SHA-1_: still in the `~/.android` directory, run
-    the following command the display your debug key's fingerprint:
+1. _Android package name_: **com.google.android.ground**
+1. _App nickname_: Enter any nickname you want
+1. _Debug signing certificate SHA-1_: still in the `~/.android` directory, run
+   the following command the display your debug key's fingerprint:
 
 ```bash
 keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android
@@ -270,7 +265,7 @@ Copy and paste SHA-1 certificate fingerprint in the resulting output, then:
 
 1. Click **Register app**
 1. Click **Download google-services.json** and select the
-  `~/ground/ground-android/ground/src/debug/dev` directory
+   `~/ground/ground-android/ground/src/debug/dev` directory
 1. Click **Next**
 1. Click **Next**
 1. Click **Continue to console**
@@ -281,13 +276,14 @@ The Android and web apps for Ground use the Google Maps SDK for Android and
 Google Maps JavaScript API, respectively. Enable them in the Google Cloud
 Console by completing the following steps:
 
-1. If the selected project is not the project you created in Firebase for
-  Ground, click project name in the top menu bar and select your Ground project.
-
+1. Go to the Google Cloud Console at [http://console.cloud.google.com].
+1. IMPORTANT! If the selected project is not the project you created in Firebase for
+   Ground, click project name in the top menu bar and select your Ground project.
+1. From the left nav, select **APIs & Services > Library**.
+1. Select **Maps SDK for Android**.
 1. Click **Enable**.
-1. Open [Maps SDK for
-  Android](https://console.cloud.google.com/apis/library/maps-android-backend.googleapis.com)
-  in Google Cloud Console.
+1. From the left nav, select **APIs & Services**.
+1. In the _Additional APIs_ section, select **Maps JavaScript API**.
 1. Click **Enable**.
 
 Once you enable the API and SDK in the Cloud Console, credentials generated by
@@ -303,13 +299,14 @@ addresses of the users with access. To create and manage the passlist, complete
 the following steps:
 
 1. From the left nav on the Firebase project page, select **Build > Firestore
-  Database**.
+   Database**.
 1. Click **Start collection**.
 1. For the _Collection ID_, enter **passlist**, and click **Next**.
 1. Add a user to the collection by entering the user's email address as the
-  _Document ID_. Optionally, you may add useful metadata or notes by adding
-  field-value pairs of your choosing and click **Save**. Typical values might
-  include "addedBy", "reason", "org", etc.
+   _Document ID_.\
+   Optionally, you may add useful metadata or notes by adding
+   field-value pairs of your choosing and click **Save**. Typical values might
+   include "addedBy", "reason", "org", etc.
 
 Note: If you would like to add all email addresses for a specified domain to the
 passlist, you can use a [regular
@@ -318,10 +315,10 @@ to grant access to all email addresses matching a pattern. To do this, create a
 document in the passlist collection with the ID **regexp** containing a single
 field, also **regexp**, the value of which contains a regular expression
 matching the email address of users allowed to access Ground. For example, to
-add all users for the @example.com domain, you would enter .***@example[.]com**
+add all users for the @example.com domain, you would enter .**\*@example[.]com**
 as the value of the regexp field in the regexp document.
 
-### Build and deploy 
+### Build and deploy
 
 #### Build and deploy the web app and backend
 
@@ -357,9 +354,9 @@ https://`<project-id>`.web.app
 1. Under the Build Variants panel, change the **Active Build Variant** for :ground to **devDebug**. The active variant for :sharedTest will change automatically to match.
 1. In the top menu, click **Run > Run ‘ground'**. Alternatively, you can click the "Run toolbar" button, or press ^R.
 
-## Contribute 
+## Contribute
 
-### Community contributors 
+### Community contributors
 
 This section describes special instructions for community contributors wanting to contribute Ground code.
 
@@ -398,7 +395,7 @@ Where `<user>` is your GitHub username.
 
 You can now pull the latest upstream changes into your local clone with `git pull upstream master`, or push and pull from your own fork with `git push` and `git pull`, respectively.
 
-### Developer workflow 
+### Developer workflow
 
 #### Claim an issue
 
@@ -443,10 +440,10 @@ For more information about creating pull requests, see <https://help.github.com/
 
 When filing new issues, be sure to fill out any fields included in the templates. In addition, add the following project fields:
 
-
 **Size**:
 
 XS = < 1 day
+
 S = about 1 day
 
 M = about 3-5 days
@@ -455,11 +452,11 @@ L = about 5-8 days
 
 XL = 10 days or more
 
-## Troubleshooting 
+## Troubleshooting
 
 #### User can't sign in to the Ground web or mobile app
 
-Make sure that you've added the user to the passlist as described above and that the user is using the same email address that's in the passlist to log in to the app. Ensure capitalization and punctuation exactly match the format used by the user to log in.  Ensure capitalization and punctuation exactly match the format used by the user to log in.
+Make sure that you've added the user to the passlist as described above and that the user is using the same email address that's in the passlist to log in to the app. Ensure capitalization and punctuation exactly match the format used by the user to log in. Ensure capitalization and punctuation exactly match the format used by the user to log in.
 
 #### Users don't see my survey in the Android app
 
