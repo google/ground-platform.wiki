@@ -146,7 +146,7 @@ create a storage bucket:
 1. Select a _Location_ and click **Continue**.\
    _For more information about selecting a location, see
    [Location considerations](https://cloud.google.com/storage/docs/locations#considerations)_.
-1. Select **Start in production mode** and click **Create**.\
+1. Select **Start in production mode** and click **Create**.
 
 #### Enable Google sign-in
 
