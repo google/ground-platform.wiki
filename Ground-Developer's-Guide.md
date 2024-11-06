@@ -131,7 +131,7 @@ Cloud Firestore is used for storing Ground user data. To create a database:
 
 1. From the left nav on the Firebase project page, select **Build > Firestore Database**.
 1. Click **Create database**.
-1. Leave Database ID as it is, select a _Location_ and click **Next**.
+1. Leave Database ID as it is, select a _Location_ and click **Next**.\
    _For more information about selecting a location, see
    [Location considerations](https://cloud.google.com/storage/docs/locations#considerations)_.
 1. Select **Start in production mode** and click **Create**.
@@ -143,7 +143,7 @@ create a storage bucket:
 
 1. From the left nav on the Firebase project page, select **Build > Storage**.
 1. Click **Get started**.
-1. Select a _Location_ and click **Continue**.
+1. Select a _Location_ and click **Continue**.\
    _For more information about selecting a location, see
    [Location considerations](https://cloud.google.com/storage/docs/locations#considerations)_.
 1. Select **Start in production mode** and click **Create**.\
@@ -338,7 +338,7 @@ You may then build and deploy the web app, Cloud Functions, and other Ground Fir
 services by running:
 
 ```bash
-npm run build-and-deploy --config=dev --project=<project-id>
+npm run build-all-and-deploy --config=dev --project=<project-id>
 ```
 
 Once the deployment is complete, the Ground web app will be accessible at
