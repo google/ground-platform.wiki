@@ -197,12 +197,12 @@ following steps:
 1. In the _Configure extension_ section, specify the following values exactly as
    shown here:
 
-- _Size of reduced images_: **200x200**
-- _Deletion of original file_: **Don't delete**
-- _Paths that contain images you want to resize (Optional)_: **/user-media**
-- _Convert image to preferred types_: **original**
-- _Backfill existing images_: **No**
-- Deselect **Enable events**
+   - _Size of reduced images_: **200x200**
+   - _Deletion of original file_: **Don't delete**
+   - _Paths that contain images you want to resize (Optional)_: **/user-media**
+   - _Convert image to preferred types_: **original**
+   - _Backfill existing images_: **No**
+   - Deselect **Enable events**
 
 1. Click **Install extension**
 
