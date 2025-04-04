@@ -429,7 +429,7 @@ Write your changes locally, committing them to the new branch with brief, meanin
 
 ##### Android
 
-To run tests in Android Studio, right-click the `ground-android/ground` folder in the Project pane and click "Run 'All tests'".
+To run tests in Android Studio, right-click the `ground-android/app` folder in the Project pane and click "Run 'All tests'".
 
 ##### Web and Backend
 
