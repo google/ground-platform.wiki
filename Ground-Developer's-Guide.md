@@ -265,10 +265,20 @@ Copy and paste SHA-1 certificate fingerprint in the resulting output, then:
 
 1. Click **Register app**
 1. Click **Download google-services.json** and select the
-   `~/ground/ground-android/ground/src/debug/dev` directory
+   `~/ground/ground-android/app/src/debug/dev` directory
 1. Click **Next**
 1. Click **Next**
 1. Click **Continue to console**
+
+Create a file named `secrets.properties` in the root of the project with the following contents:
+
+```
+MAPS_API_KEY=<Your Maps SDK API key>
+```
+
+You can find the Maps SDK key for your Firebase project at 
+http://console.cloud.google.com/google/maps-apis/credentials under 
+"Android key (auto created by Firebase)".
 
 #### Enable Google Maps APIs
 
