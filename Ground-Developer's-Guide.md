@@ -224,9 +224,16 @@ it to your Firebase project. To add the web app, complete the following steps:
    to _Project Overview_ and select **Config**.
 1. In the _Your apps_ section, scroll down to the web app you created.
 1. In the _SDK setup and configuration_ section, select **Config**.
-1. Copy and paste the code snippet into a new file in
-   `~/ground/ground-platform/web/keys/<project-id>/firebase-config.js`, where
-   <project-id> is the id of your Firebase project.
+1. Copy the `firebaseConfig` object from the code snippet.
+1. Update the Firebase keys in the appropriate environment file:
+   - **Dev/staging environment**: paste the config into
+     `web/src/environments/environment.staging.ts`, replacing the existing
+     `firebaseConfig` value. Dev keys for the core team's staging environment
+     are already provided in this repo, but **must be replaced with your own
+     keys in forks**.
+   - **Production environment**: paste the config into
+     `web/src/environments/environment.production.ts`, replacing the existing
+     placeholder values.
 
 #### Register the Android app
 
@@ -345,10 +352,24 @@ pnpm install
 ```
 
 You may then build and deploy the web app, Cloud Functions, and other Ground Firebase
-services by running:
+services. First, sign into Firebase:
 
 ```bash
-npm run build-all-and-deploy --config=dev --project=<project-id>
+npx firebase login
+```
+
+Then deploy to your **dev/staging** project:
+
+```bash
+nx run deploy:staging
+```
+
+Or deploy to your **production** project (after updating `firebaseConfig` in
+`web/src/environments/environment.production.ts` and setting your project ID in
+`package.json`):
+
+```bash
+nx run deploy:production
 ```
 
 Once the deployment is complete, the Ground web app will be accessible at
