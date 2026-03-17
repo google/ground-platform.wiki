@@ -23,11 +23,11 @@ instructions found there:
 
 **_Note for Window users:_** Commands in this guide only work with the command-line Git Bash. Git Bash is included with Git for Windows.
 
-Install Node 20 and set as default by running the following in a terminal:
+Install Node 22 and set as default by running the following in a terminal:
 
 ```bash
-nvm install 20
-nvm alias default 20
+nvm install 22
+nvm alias default 22
 ```
 
 ### Get the source code
@@ -338,10 +338,10 @@ Navigate back to your the `ground-platform` repo clone:
 cd ~/ground/ground-platform
 ```
 
-If you haven't already done so when running the app locally, run:
+If you haven't already done so when running the app locally, install dependencies:
 
 ```bash
-npm run ci-all
+pnpm install
 ```
 
 You may then build and deploy the web app, Cloud Functions, and other Ground Firebase
